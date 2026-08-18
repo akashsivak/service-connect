@@ -1,0 +1,70 @@
+/* Root container: NO horizontal padding */
+.popular-services {
+  font-family: Arial, sans-serif;
+  margin-bottom: 16px;
+  
+}
+
+
+.popular-wrapper{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+/* Header */
+.popular-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.popular-header h3 {
+  margin: 8px;
+  font-size: 18px;
+  color: #000;
+}
+
+.see-all {
+  font-size: 13px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+}
+
+/* Pills row */
+.popular-filters {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px;
+
+  /* IMPORTANT: no padding-left/right here */
+}
+
+/* Pills */
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: none;
+  background-color: #7a6f6a;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-pill.active {
+  background-color: #1f2937;
+}
+
+.filter-pill:focus {
+  outline: none;
+}
+
+
+@media (min-width: 768px) {
+  .popular-filters {
+    justify-content: space-between;
+  }
+}

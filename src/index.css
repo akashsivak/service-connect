@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+
+body{
+  background-color: #D9D9DB;
+  
+  
+  font-family: "Poppins", sans-serif;
+}
+
+
+
+.page-shell {
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px;
+
+  /* Mobile */
+  max-width: 420px;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .page-shell {
+    max-width: 900px;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .page-shell {
+    max-width: 1200px;
+  }
+}
