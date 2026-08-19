@@ -1,10 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import { BsArrowRightCircleFill } from "react-icons/bs";
 import { MdEmail } from "react-icons/md";
 import { MdLock } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import  { loginUser } from "../services/authService";
+
 const AuthForm1 = () => {
+
+  const [email,setEmail] = useState("");
+  const [password,setPassword] = useState("");
+  const [error,setError] = useState("");
+
   const navigate = useNavigate();
+  
+  const handleLogin = async()=>{
+    try{
+   const response = await loginUser({email,password})
+   localStorage.setItem("token",response.data.token);
+   setError("");
+   navigate("/page3")
+    }catch(error){
+    setError(error.response.data.message);
+     
+    }
+
+  }
+
+
   return (
     <div className="w-full flex justify-center px-4 mt-10">
       {/* FORM CONTAINER */}
@@ -27,6 +49,8 @@ const AuthForm1 = () => {
                 <input
                   type="text"
                   placeholder="Email"
+                  value={email}
+                  onChange={(e)=>setEmail(e.target.value)}
                   className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded bg-[#736A68] text-white outline-none pl-9 pr-4"
                 />
         </div>
@@ -37,9 +61,17 @@ const AuthForm1 = () => {
          <input
                  type="password"
                  placeholder="Password"
+                 value={password}
+                 onChange={(e)=>setPassword(e.target.value)}
                  className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded pl-9 pr-4 bg-[#736A68] text-white outline-none"
                />
        </div>
+
+       {error && (
+        <p>
+          {error}
+        </p>
+       )}
 
         {/* REMEMBER + FORGOT */}
         <div className="flex items-center justify-between text-sm">
@@ -54,7 +86,7 @@ const AuthForm1 = () => {
         </div>
 
         
-          <button onClick={()=>navigate("/Page3")} className=" relative w-full h-14 md:h-11 text-base md:text-sm  bg-[#1f2430] text-white rounded-full px-6 hover:bg-green-800 transition ">
+          <button onClick={handleLogin} className=" relative w-full h-14 md:h-11 text-base md:text-sm  bg-[#1f2430] text-white rounded-full px-6 hover:bg-green-800 transition ">
          <span  className="absoulute inset-0 flex justify-center text:base md:text-sm font-medium">Sign in</span>
           <BsArrowRightCircleFill className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8" />
         </button>
