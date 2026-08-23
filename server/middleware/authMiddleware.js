@@ -23,6 +23,6 @@ const authMiddleware = (req,res,next)=>{
         message:"Invalid or expired tokens"
      })
     }
-
-
 }
+
+module.exports = authMiddleware;

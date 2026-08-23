@@ -1,12 +1,35 @@
-import React from "react";
+import React, { useState } from "react";
 import { BsArrowRightCircleFill } from "react-icons/bs";
 import { MdEmail } from "react-icons/md";
 import { MdLock } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
-
+import { registerUser } from "../services/authService";
 
 const Authform = () => {
+  const [email,setEmail] = useState("")
+  const [password,setPassword] = useState("")
+  const [confirmPassword,setConfirmPassword] = useState("")
+  const [error,setError] = useState("");
 const navigate = useNavigate();
+
+
+const handleRegister = async()=>{
+  setError("")
+  try{
+ if(password!==confirmPassword){
+  setError("Passwords do not match")
+    return;
+  } const response  = await registerUser({
+    email,
+    password,
+    role:"customer"
+  }) 
+  navigate("/Page3")
+  }catch(error){
+   setError(error.response?.data?.message)
+  }
+ 
+}
 
   return (
     <div className="w-full flex justify-center px-4">
@@ -29,6 +52,8 @@ const navigate = useNavigate();
         <input
           type="text"
           placeholder="Email"
+          onChange={(e=>setEmail(e.target.value))}
+          value={email}
           className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded bg-[#736A68] text-white outline-none pl-9 pr-4"
         />
 </div>
@@ -40,6 +65,8 @@ const navigate = useNavigate();
   <input
           type="password"
           placeholder="Password"
+          onChange={(e=>setPassword(e.target.value))}
+          value={password}
           className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded pl-9 pr-4 bg-[#736A68] text-white outline-none"
         />
 </div>
@@ -51,9 +78,17 @@ const navigate = useNavigate();
   <input
           type="password"
           placeholder=" Confirm Password"
+          onChange={(e=>setConfirmPassword(e.target.value))}
+          value={confirmPassword}
           className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded pl-9 pr-4 bg-[#736A68] text-white outline-none"
         />
 </div>
+
+ 
+ {error && (
+  <p>{error}</p>
+ )}
+ 
             </div>
         
           {/* CHECKBOX */}
@@ -71,7 +106,7 @@ const navigate = useNavigate();
 
          <div className="pt-3">
           <button className=" relative w-full h-14 md:h-11 text-base md:text-sm  bg-[#1f2430] text-white rounded-full px-6 hover:bg-green-800 transition" 
-          onClick={()=> navigate("/Page3")}>
+          onClick={handleRegister}>
          <span className="absoulute inset-0 flex justify-center text:base md:text-sm font-medium">Sign in</span>
           <BsArrowRightCircleFill className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8" />
         </button>
