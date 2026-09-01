@@ -1,8 +1,40 @@
-import React from 'react'
+import React,{useState} from 'react'
 import { BsArrowRightCircleFill } from "react-icons/bs";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,useLocation } from "react-router-dom";
+import { verifyOtp } from '../services/authService';
 const OtpVerify = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [error,setError] = useState("");
+  const [otp,setOtp] = useState("");
+  const [success,setSuccess] = useState("")
+
+  const email = location.state?.email;
+
+ 
+  const handleVerifyOtp = async()=>{
+ 
+    if(otp.length !== 6){
+      setError("Please enter the 6 digit otp")
+    return
+  };
+
+    try{
+  const response = await verifyOtp({
+        email,otp
+    });
+
+    setSuccess("Registration Successfull")
+    setTimeout(()=>{
+      navigate("/Page4")
+    },1000);
+    
+    }catch(error){
+    setError(error.response?.data?.message);
+    }
+  
+  }
+
   return (
    <>
 
@@ -14,10 +46,23 @@ const OtpVerify = () => {
 
         {/* OTP BOXES */}
         <div className="flex gap-4">
-          {[1,2,3,4].map((_, index) => (
+          {[1,2,3,4,5,6].map((_, index) => (
             <input
               key={index}
+              inputMode='numeric'
               type="password"
+              value={otp[index] || ""}
+              onChange={(e)=>{
+              const value = e.target.value.replace(/\D/g,"");
+              
+              setError("")
+              setOtp((prev)=>{
+              const otpArray = prev.split("");
+              otpArray[index] = value;
+              return otpArray.join("");
+              })
+
+              }}
               maxLength="1"
               className="
                 w-16 h-16
@@ -39,7 +84,7 @@ const OtpVerify = () => {
 
         <div className='flex flex-col items-center mt-10'>
          <button className='bg-black h-12 sm:h-14 w-73 px-6 rounded-full text-white shdow-2xl hover:bg-green-900 flex items-center'
-         onClick={()=>navigate("/Page4")}>
+         onClick={handleVerifyOtp}>
 
           <span className='mx-auto text-lg font-medium'>Verify </span>
 
@@ -63,7 +108,9 @@ const OtpVerify = () => {
           <button  className='text-center'>⌫</button>
          </div>
            
-
+         
+         <p>{error}</p>
+         <p>{success}</p>
         </div>
 
       </div>

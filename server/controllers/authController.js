@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 
 const register = async (req,res)=>{
     try{
@@ -23,8 +24,20 @@ const register = async (req,res)=>{
         role
     })
 
+
+    const otp = crypto.randomInt(100000, 1000000).toString();
+    const otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000);
+    user.otp = otp;
+    user.otpExpiresAt = otpExpiresAt
+    
+  
+    await user.save();
+
+    console.log("Generated otp:",otp);
+
     return res.status(201).json({
         message:"User Registered Successfullly",
+        otp
     })
 }catch(error){
     console.error(error);
@@ -73,6 +86,40 @@ const login = async (req,res)=>{
     
 }
 
-module.exports = {register,login};
+
+const verifyOtp = async (req,res)=>{
+    const {email, otp} = req.body;
+     const user = await User.findOne({email});
+
+
+     if(!user){
+        return res.status(400).json({
+            message:"User not found"
+        })
+     }
+
+     if(otp !==user.otp){
+        return res.status(400).json({
+            message:"Invalid otp"
+        });
+     }
+
+     if(Date.now() > user.otpExpiresAt.getTime()){
+        return res.status(400).json({
+            message:"Otp expired"
+        });
+     }
+
+    user.otp = undefined;
+    user.otpExpiresAt = undefined;
+
+    await user.save();
+
+     return res.status(200).json({
+        message:"Otp verified successfully"
+     })
+}
+
+module.exports = {register,login,verifyOtp};
     
   

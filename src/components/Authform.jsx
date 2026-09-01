@@ -10,6 +10,7 @@ const Authform = () => {
   const [password,setPassword] = useState("")
   const [confirmPassword,setConfirmPassword] = useState("")
   const [error,setError] = useState("");
+  const [success,setSuccess] =useState("");
 const navigate = useNavigate();
 
 
@@ -23,8 +24,11 @@ const handleRegister = async()=>{
     email,
     password,
     role:"customer"
-  }) 
-  navigate("/Page3")
+  })
+  setSuccess(response.data.message);
+  navigate("/Page3",{
+    state:{email}
+  });
   }catch(error){
    setError(error.response?.data?.message)
   }
@@ -87,6 +91,11 @@ const handleRegister = async()=>{
  
  {error && (
   <p>{error}</p>
+ )}
+
+
+ {success && (
+  <p>{success}</p>
  )}
  
             </div>
