@@ -1,6 +1,6 @@
 import "./ServiceCard.css";
 
-function ServiceCard() {
+function ServiceCard({service}) {
   return ( <>
 
   
@@ -12,20 +12,20 @@ function ServiceCard() {
 
       <div className="service-content">
         <div className="service-top">
-          <span className="category">Plumbing</span>
+          <span className="category">{service.category}</span>
           <span className="bookmark">🔖</span>
         </div>
 
         <h3 className="service-title">
-          Complete Residential Plumbing
+          {service.name}
         </h3>
 
         <div className="service-info">
-          <span className="price">₹100-200</span>
+          <span className="price">₹{service.priceMin}-{service.priceMax}</span>
           <span className="divider">|</span>
-          <span className="rating">⭐ 4.2</span>
+          <span className="rating">⭐{service.rating}</span>
           <span className="divider">|</span>
-          <span className="reviews">7830 Reviews</span>
+          <span className="reviews">{service.reviews}</span>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
-import React from 'react'
-
+import React,{useEffect,useState} from 'react'
+ import { getServices } from '../services/serviceService'
 import AppHeader1 from '../components/AppHeader1'
 import Search from '../components/Search'
 import Banner from '../components/Banner'
@@ -11,6 +11,22 @@ import BottomNavBar from '../components/BottomNavBar'
 import { useNavigate } from 'react-router-dom'
 
 const Page10 = () => {
+
+  const [services,setServices] = useState([]);
+
+  useEffect(()=>{
+    
+    const fetchServices = async()=>{
+
+      const response = await getServices();
+      setServices(response.data.services);
+      console.log(response.data.services);
+
+    }
+
+    fetchServices();
+    
+  },[])
  
   return (
     <>
@@ -20,13 +36,12 @@ const Page10 = () => {
    <AppHeader1/>
    <Search/>
    <Banner/>
-    <ServicesCategory/>
+    <ServicesCategory services={services}/>
     <PopularServicesFilter/>
     <div className='services-grid'>
-      <ServiceCard/>
-    <ServiceCard/>
-    <ServiceCard/>
-    <ServiceCard/>
+     {services.map((service)=>(
+      <ServiceCard key={service._id} service={service}></ServiceCard>
+     ))}
     </div>
      <div className='providers-grid'>
           <TopServiceProviders/>

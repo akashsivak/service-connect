@@ -1,34 +1,39 @@
 import CategoryItem from "./CategoryItem";
 import "./ServicesCategory.css";
 
-const categories = [
-  {
-    id: 1,
-    name: "Cleaning",
-    bg: "#fde7e7",
-    icon: "🧹",
+
+const categoryStyles = {
+ 
+  Plumbing:{
+    bg:"#fde7e7",
+    icon: "🔧"
   },
-  {
-    id: 2,
-    name: "Electrical",
-    bg: "#e6f4ff",
+  Electrical:{
+     bg: "#e6f4ff",
     icon: "🔧",
   },
-  {
-    id: 3,
-    name: "Delivery",
-    bg: "#fff4d6",
+  Delivery:{
+     bg: "#fff4d6",
     icon: "🚚",
   },
-  {
-    id: 4,
-    name: "Beauty",
-    bg: "#ffe6f0",
+  Beauty:{
+     bg: "#ffe6f0",
     icon: "💇‍♀️",
-  },
-];
+  }
 
-function ServicesCategory() {
+};
+
+function ServicesCategory({services}) {
+ 
+  const categoryNames = services.map((service)=>service.category)
+  const uniqueCategories = [...new Set(categoryNames)];
+  const dynamicCategories = uniqueCategories.map((name,index)=>({
+    id:index+1,
+    name:name,
+    bg:categoryStyles[name]?.bg,
+    icon:categoryStyles[name]?.icon
+  }))
+
   return (
     <div className="services-container">
       <div className="services-wrapper">
@@ -40,7 +45,7 @@ function ServicesCategory() {
       
 
       <div className="category-row">
-        {categories.map((item) => (
+        {dynamicCategories.map((item) => (
           <CategoryItem key={item.id} item={item} />
         ))}
 
