@@ -6,6 +6,11 @@ const ServiceSchema = new mongoose.Schema({
         required:true,
       },
 
+      provider:{
+        type:mongoose.Schema.Types.ObjectId,
+        required:true,
+        ref:"User",
+      },
       name:{
         type:String,
         required:true

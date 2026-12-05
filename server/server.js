@@ -1,11 +1,18 @@
+
 const express = require("express")
 const dotenv = require("dotenv")
+dotenv.config();
 const connectDB = require("./config/db")
 const cors = require("cors")
 const authRoutes = require("./routes/authRoutes")
 const profileRoutes = require("./routes/profileRoutes");
 const serviceRoutes = require("./routes/serviceRoutes");
-dotenv.config();
+const bookingRoutes = require("./routes/bookingRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
+
+
+
 
 
 const app = express();
@@ -14,6 +21,9 @@ app.use(express.json())
 app.use("/api/auth",authRoutes);
 app.use("/api",profileRoutes);
 app.use("/api/services",serviceRoutes);
+app.use("/api/bookings",bookingRoutes);
+app.use("/api/payment",paymentRoutes);
+app.use("/api/reviews",reviewRoutes);
 connectDB();
 
 const PORT = process.env.PORT || 5000

@@ -13,6 +13,10 @@ import { useNavigate } from 'react-router-dom'
 const Page10 = () => {
 
   const [services,setServices] = useState([]);
+  const [activeCategory,setActiveCategory] = useState("All")
+
+  const filteredServices = activeCategory ==="All" ? services :
+  services.filter((service)=>service.category === activeCategory);
 
   useEffect(()=>{
     
@@ -37,9 +41,12 @@ const Page10 = () => {
    <Search/>
    <Banner/>
     <ServicesCategory services={services}/>
-    <PopularServicesFilter/>
+    <PopularServicesFilter 
+    services={services}
+    setActiveCategory={setActiveCategory}
+    />
     <div className='services-grid'>
-     {services.map((service)=>(
+     {filteredServices.map((service)=>(
       <ServiceCard key={service._id} service={service}></ServiceCard>
      ))}
     </div>

@@ -5,9 +5,12 @@ export default function ServiceItem({
   title = "Graphic Design Advanced",
   rating = 4.2,
   image = null,
+  onClick,
 }) {
   return (
-    <div className="relative flex bg-white rounded-xl shadow-md overflow-hidden">
+    <div 
+    onClick={onClick}
+    className="relative flex bg-white rounded-xl shadow-md overflow-hidden">
       
       {/* Left Image */}
       <div className="w-24 h-24 bg-black flex-shrink-0">

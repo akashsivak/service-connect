@@ -2,7 +2,15 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom';
 import { ArrowRightCircle } from 'lucide-react';
 
-const AlertModal = () => {
+const AlertModal = ({bookingId,paymentId,orderId}) => {
+
+    console.log("BOOKING ID IN ALERT MODAL:", bookingId);
+  console.log("PAYMENT ID IN ALERT MODAL:", paymentId);
+  console.log("ORDER ID IN ALERT MODAL:", orderId);
+ 
+  console.log("Booking id in alert modal",bookingId);
+  console.log("TYPE:", typeof bookingId);
+
   const navigate = useNavigate();
   return (
    
@@ -21,7 +29,12 @@ const AlertModal = () => {
         >
           Watch the Course
         </h2>
-        <button onClick={() => navigate('/page24')} 
+        <button onClick={() => navigate(`/page24/${bookingId}`,{
+          state:{
+            paymentId,
+            orderId
+          }
+        })} 
           className='bg-black text-white font-semibold px-4 py-2 rounded-full shadow-md transition duration-200 w-full flex items-center justify-between '
           >
           E‑Receipt  <ArrowRightCircle  />

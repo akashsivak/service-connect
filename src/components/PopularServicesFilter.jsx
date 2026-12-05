@@ -1,10 +1,13 @@
 import { useState } from "react";
 import "./PopularServicesFilter.css";
 
-const filters = ["All", "Plumbing", "Electrical", "Health"];
 
-function PopularServicesFilter() {
+
+function PopularServicesFilter({services,setActiveCategory}) {
+  const categoryNames = services.map((service)=>service.category)
   const [active, setActive] = useState("Plumbing");
+  const uniqueCategories = [...new Set(categoryNames)];
+  const filters = ["All",...uniqueCategories];
 
   return (
     <div className="popular-services">
@@ -21,7 +24,9 @@ function PopularServicesFilter() {
           <button
             key={filter}
             className={`filter-pill ${active === filter ? "active" : ""}`}
-            onClick={() => setActive(filter)}
+            onClick={() =>{ setActive(filter)
+              setActiveCategory(filter);
+            }}
           >
             {filter}
           </button>

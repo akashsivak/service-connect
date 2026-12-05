@@ -2,7 +2,7 @@ import React from "react";
 import { AlertOctagon, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-export default function ServiceReceipt() {
+export default function ServiceReceipt({service}) {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gray-200 flex items-center justify-center p-4 sm:p-6">
@@ -35,15 +35,15 @@ export default function ServiceReceipt() {
           {/* Table Row */}
           <div className="grid grid-cols-4 text-xs sm:text-sm mb-2">
             <span>1</span>
-            <span>Bulb Change</span>
+            <span>{service?.name || ""}</span>
             <span className="text-center">1</span>
             <span className="text-right">300</span>
           </div>
 
           {/* Total */}
           <div className="flex justify-between mt-2 text-sm sm:text-base font-semibold">
-            <span>Grand Total</span>
-            <span>300</span>
+            <span>₹{service?.priceMin}-{service?.priceMax}</span>
+            <span>₹{service?.priceMin}-{service?.priceMax}</span>
           </div>
 
           {/* Terms */}

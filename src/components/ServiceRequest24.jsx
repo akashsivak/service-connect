@@ -1,11 +1,17 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { createBooking } from "../services/serviceService";
 
-function ServiceRequest() {
+function ServiceRequest({service}) {
   const navigate = useNavigate();
   const [images, setImages] = useState([]);
-
+  const [title,setTitle] = useState("");
+  const [description,setDescription] = useState("");
+  const [fromDate,setFromDate] = useState("");
+  const [fromTime,setFromTime] = useState("");
+  const [endDate,setEndDate] = useState("");
+  const [toTime,setToTime] = useState("");
   const handleImageUpload = (e) => {
     const files = Array.from(e.target.files);
     const newImages = files.map((file) => ({
@@ -20,6 +26,32 @@ function ServiceRequest() {
     setImages((prev) => prev.filter((_, i) => i !== index));
   };
 
+   
+  const handleBooking  = async()=>{
+    try{
+ const data = {
+      service:service._id,
+      title,
+      description,
+      fromDate,
+      fromTime,
+      endDate,
+      toTime,
+    };
+
+    const response = await createBooking(data);
+
+    navigate("/Page28");
+
+    }catch(error){
+      console.error(error);
+
+    }
+     
+   
+  };
+
+
   return (
     <div className="min-h-screen flex flex-col px-6 py-6 gap-4">
       {/* profile */}
@@ -31,9 +63,9 @@ function ServiceRequest() {
           alt="Profile"
         />
         <div className="flex flex-col justify-center items-start">
-          <p className="font-semibold text-sm text-[#1E1E1E]">Nazrul Islam</p>
+          <p className="font-semibold text-sm text-[#1E1E1E]">{service?.provider?.name}</p>
           <p className="text-xs text-[#797c7b] flex items-center gap-1">
-            Electrification <span className="text-yellow-500">💪</span>
+            {service?.category} <span className="text-yellow-500">💪</span>
           </p>
         </div>
       </div>
@@ -55,6 +87,8 @@ function ServiceRequest() {
               <input
                 type="text"
                 id="service_title"
+                value={title}
+                onChange={(e)=>setTitle(e.target.value)}
                 className="w-full text-base text-[#1E1E1E] bg-transparent outline-none placeholder:text-[#ABAFB1] font-normal"
                 placeholder="Enter title"
               />
@@ -71,6 +105,8 @@ function ServiceRequest() {
               </label>
               <textarea
                 id="service_description"
+                value={description}
+                onChange={(e)=>setDescription(e.target.value)}
                 rows={3}
                 className="w-full text-base text-[#1E1E1E] bg-transparent outline-none resize-none placeholder:text-[#ABAFB1] font-normal"
                 placeholder="Enter description"
@@ -138,7 +174,8 @@ function ServiceRequest() {
               <input
                 type="date"
                 id="from_date"
-                defaultValue="2020-12-12"
+                value={fromDate}
+                onChange={(e)=>setFromDate(e.target.value)}
                 className="w-full text-sm text-[#abafb1] bg-transparent outline-none"
               />
               
@@ -150,7 +187,9 @@ function ServiceRequest() {
               <input
                 type="time"
                 id="from_time"
-                defaultValue="12:00"
+            
+                value={fromTime}
+                onChange={(e)=>setFromTime(e.target.value)}
                 className="w-full text-sm text-[#5e6366] text-[16px] bg-transparent outline-none"
               />
               
@@ -166,7 +205,9 @@ function ServiceRequest() {
               <input
                 type="date"
                 id="to_date"
-                defaultValue="2020-12-12"
+                value={endDate}
+                onChange={(e)=>setEndDate(e.target.value)}
+            
                 className="w-full text-sm text-[#abafb1] bg-transparent outline-none"
               />
               
@@ -178,7 +219,9 @@ function ServiceRequest() {
               <input
                 type="time"
                 id="to_time"
-                defaultValue="12:00"
+                value={toTime}
+                onChange={(e)=>setToTime(e.target.value)}
+              
                 className="w-full text-sm text-[#5e6366] text-[16px] bg-transparent outline-none"
               />
               
@@ -187,7 +230,7 @@ function ServiceRequest() {
         </div>
 
         {/* Completed Button */}
-        <button onClick={()=>navigate("/Page28")} className="w-full h-[52px] flex justify-center items-center px-6 bg-[#1D1F2A] hover:bg-[#2a2d3d] text-white font-medium rounded-full text-sm tracking-wide shadow-[0px_4px_4px_rgba(0,0,0,0.25)] mt-4 transition-colors">
+        <button onClick={handleBooking} className="w-full h-[52px] flex justify-center items-center px-6 bg-[#1D1F2A] hover:bg-[#2a2d3d] text-white font-medium rounded-full text-sm tracking-wide shadow-[0px_4px_4px_rgba(0,0,0,0.25)] mt-4 transition-colors">
           Completed
         </button>
       </div>

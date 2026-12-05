@@ -5,7 +5,7 @@ const crypto = require("crypto");
 
 const register = async (req,res)=>{
     try{
-  const {email, password, role} = req.body;
+  const {name,email, password, role} = req.body;
 
     const existingUser = await User.findOne({email});
 
@@ -19,10 +19,13 @@ const register = async (req,res)=>{
     const hashedPassword = await bcrypt.hash(password,10);
 
     const user = await User.create({
+        name,
         email,
         password:hashedPassword,
         role
     })
+
+
 
 
     const otp = crypto.randomInt(100000, 1000000).toString();

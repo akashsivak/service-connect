@@ -3,7 +3,7 @@ import React from "react";
 import { Star, Heart } from "lucide-react";
 
 
-export default function ReviewItem() {
+export default function ReviewItem({review}) {
   return (
     <div className="w-full max-w-sm sm:max-w-md bg-white rounded-2xl shadow-lg shadow-gray-300/50 p-4  ">
       
@@ -18,19 +18,18 @@ export default function ReviewItem() {
           {/* Name + Rating */}
           <div className="flex flex-wrap justify-between items-center gap-2">
             <h2 className="font-bold text-base sm:text-lg text-gray-700 truncate">
-              Heather S. McMullen
+              {review.customer?.name ?? "customer"}
             </h2>
 
             <div className="flex items-center gap-1 bg-blue-50 border-2 rounded-full border-blue-400 px-2 py-0.5">
               <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-              <span className="text-sm font-semibold text-gray-800">4.2</span>
+              <span className="text-sm font-semibold text-gray-800">{review.rating}</span>
             </div>
           </div>
 
           {/* Review Text */}
           <p className="mt-2 text-sm sm:text-base font-semibold text-gray-700 leading-snug">
-            The Course is Very Good dolor sit amet, con sect tur adipiscing elit.
-            Naturales divitias dixit parab les esse..
+           {review.comment}
           </p>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { registerUser } from "../services/authService";
 
 const Authform = () => {
+  const [name,setName] = useState("");
   const [email,setEmail] = useState("")
   const [password,setPassword] = useState("")
   const [confirmPassword,setConfirmPassword] = useState("")
@@ -21,10 +22,12 @@ const handleRegister = async()=>{
   setError("Passwords do not match")
     return;
   } const response  = await registerUser({
+    name,
     email,
     password,
     role:"customer"
   })
+  console.log(response.data.otp);
   setSuccess(response.data.message);
   navigate("/Page3",{
     state:{email}
@@ -50,6 +53,19 @@ const handleRegister = async()=>{
             <div className="space-y-5 md:space-y-4">
               
 {/* EMAIL */}
+
+
+<div className="relative w-full">
+  <MdEmail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-lg" />
+        <input
+          type="text"
+          placeholder="Name"
+          onChange={(e=>setName(e.target.value))}
+          value={name}
+          className="w-full h-11 md:h-9 text-base md:text-sm px-4 rounded bg-[#736A68] text-white outline-none pl-9 pr-4"
+        />
+</div>
+
 
 <div className="relative w-full">
   <MdEmail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-lg" />

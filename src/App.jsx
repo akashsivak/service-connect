@@ -68,7 +68,8 @@ import QuickStatus2 from "./components/QuickStatus2";
 import ServicesHistory from "./components/ServicesHistory";
 import ServiceType from "./components/ServiceType";
 import DailyWorkForm from "./components/DailyWorkForm";
-
+import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
+const queryClient = new QueryClient();
 import Page1 from "./pages/Page1";
 import Page2 from "./pages/Page2";
 import Page3 from "./pages/Page3";
@@ -86,7 +87,7 @@ import Page14 from "./pages/Page14";
 import Page15 from "./pages/Page15";
 import Page16 from "./pages/Page16";
 import Page17 from "./pages/Page17";
-import Page21 from "./pages/page21";
+import Page21 from "./pages/Page21";
 import Page22 from "./pages/page22";
 import Page23 from "./pages/Page23";
 import Page24 from "./pages/Page24";
@@ -171,6 +172,7 @@ import Page124 from "./pages/Page124";
 
 function App() {
   return (
+     <QueryClientProvider client={queryClient}>
     <Routes>
       {/* AUTH ROUTES */}
       <Route path="/" element={<AuthForm1 />} />
@@ -195,15 +197,15 @@ function App() {
              <Route path="/page15" element={<Page15 />} />
                <Route path="/page16" element={<Page16 />} />
                 <Route path="/page17" element={<Page17 />} />
-      <Route path="/page21" element={<Page21 />} />
+      <Route path="/page21/:id" element={<Page21 />} />
       <Route path="/page22" element={<Page22 />} />
-      <Route path="/page23" element={<Page23 />} />
-        <Route path="/page24" element={<Page24 />} />
+      <Route path="/page23/:id" element={<Page23 />} />
+        <Route path="/page24/:id" element={<Page24 />} />
          <Route path="/page25" element={<Page25 />} />
           <Route path="/page26" element={<Page26 />} />
-        <Route path="/page27" element={<Page27 />} />
+        <Route path="/page27/:serviceId" element={<Page27 />} />
         <Route path="/page28" element={<Page28 />} />
-       <Route path="/page29" element={<Page29 />} />
+       <Route path="/service-details/:id" element={<Page29 />} />
         <Route path="/page30" element={<Page30 />} />
          <Route path="/page31" element={<Page31 />} />
             <Route path="/page32" element={<Page32 />} />
@@ -270,6 +272,7 @@ function App() {
       {/* FALLBACK */}
       <Route path="*" element={<Page9 />} />
     </Routes>
+     </QueryClientProvider>
   );
 }
 

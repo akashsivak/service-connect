@@ -1,11 +1,16 @@
+import { useNavigate } from "react-router-dom";
 import "./ServiceCard.css";
 
 function ServiceCard({service}) {
+
+  const navigate = useNavigate();
   return ( <>
 
   
     
- <div className="service-card">
+ <div className="service-card"
+  onClick={()=>navigate(`/service-details/${service._id}`)}
+ >
     
       <div className="service-image"></div>
 

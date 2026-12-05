@@ -1,17 +1,50 @@
-import React from "react";
+import React,{useEffect,useState} from "react";
 import { useNavigate } from "react-router-dom";
+import { getBookingsById } from "../services/serviceService";
 
-const EReceipt = () => {
+const EReceipt = ({bookingId,paymentId,orderId}) => {
+
+
+
+
+    console.log("BOOKING ID IN ERECEIPT:", bookingId);
+
+const [booking,setBooking] = useState();
+const [loading,setLoading] = useState();
+
+useEffect(()=>{
+  
+    const fetchBooking = async()=>{
+      try{
+    
+      const response = await getBookingsById(bookingId);
+     
+
+     setBooking(response.data.booking);
+     setLoading(false);
+    } catch (error){
+      console.log("Error in fetching service",error)
+      setLoading(false);
+    }
+  };
+  
+  if(bookingId){
+    fetchBooking();
+  }
+
+},[bookingId])
+
   const data = {
-    name: "Scott R. Shoemake",
-    email: "shoemake.redial@gmail.com",
-    course: "3D Character Illustration Cre..",
-    category: "Web Development",
-    transactionId: "SK345680976",
-    price: "$55.00",
-    date: "Nov 20, 202X",
+    name: booking?.customer?.name,
+    email: booking?.customer?.email,
+    service: booking?.service?.name,
+    price: `₹${booking?.finalPrice}`,
+    date: booking?.fromDate,
     status: "Paid",
-    barcodes: ["25234567", "28646345"],
+      barcodes: ["25234567", "28646345"],
+    transactionId:paymentId,
+    orderId:orderId,
+   
   };
 
   const mergedCode = data.barcodes.join("");
@@ -41,14 +74,14 @@ const EReceipt = () => {
         {/* Details */}
         <div className="mt-5 space-y-3">
           {[
-            ["Name", data.name],
-            ["Email ID", data.email],
-            ["Course", data.course],
-            ["Category", data.category],
-            ["Transaction ID", data.transactionId],
-            ["Price", data.price],
-            ["Date", data.date],
-          ].map(([label, value]) => (
+  ["Name", data.name],
+  ["Email ID", data.email],
+  ["Service", data.service],
+  ["Price", data.price],
+  ["Date", data.date],
+  ["Transaction Id",data.transactionId],
+  ["Order Id",data.orderId]
+].map(([label, value]) => (
             <div
               key={label}
               className="flex flex-col sm:flex-row sm:justify-between text-xs sm:text-sm md:text-base"

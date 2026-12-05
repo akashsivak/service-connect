@@ -1,8 +1,13 @@
 import React, { useState, useRef } from 'react'
 import CourseItem from './CourseItem28'
 import { useNavigate } from 'react-router-dom';
+import { useMutation } from '@tanstack/react-query';
+import {createReview} from "../services/reviewService"
+import { useQuery } from '@tanstack/react-query';
+import {getServiceById} from "../services/serviceService"
 
-function ReviewForm() {
+function ReviewForm({serviceId}) {
+  console.log("Service id in reviewform",serviceId);
   const [review, setReview] = useState('');
   const [uploadedFile, setUploadedFile] = useState(null);
   const [filePreview, setFilePreview] = useState(null);
@@ -10,6 +15,37 @@ function ReviewForm() {
   const maxCharacters = 250;
   const remainingCharacters = maxCharacters - review.length;
  const navigate = useNavigate();
+
+ const{
+  data:serviceData,
+  isLoading:serviceLoading,
+  isError:serviceError,
+ }=useQuery({
+  queryKey:["service",serviceId],
+  queryFn:()=>getServiceById(serviceId),
+  enabled:!serviceId,
+ })
+
+ console.log("Fetched service details",serviceData?.data)
+
+ const service = serviceData?.data?.service;
+
+ 
+ const reviewMutation = useMutation({
+  mutationFn: (data) =>  createReview(serviceId, data),
+ 
+  onSuccess:(response)=>{
+    console.log("Review submitted successfully",response.data);
+    navigate(`/page27/${serviceId}`)
+  },
+  onError:(error)=>{
+    console.error("Review Submission Failed",
+      error.response?.data?.message || error.message
+    )
+  }
+ });
+
+
 
   const handleUploadClick = () => {
     fileInputRef.current.click();
@@ -38,16 +74,25 @@ function ReviewForm() {
   };
 
   const handleSubmit = () => {
-    console.log('Review submitted:', review);
-    // Add your submit logic here
+    
+    if(!review.trim()){
+      alert("Please Write a review Before Submiting");
+      return;
+    }
+
+
+    reviewMutation.mutate({
+      rating:5,
+      comment:review,
+    })
   };
 
   return (
     <div className="flex flex-col gap-6 px-4 py-8">
       {/* Course Item */}
       <CourseItem 
-        category="Graphic Design" 
-        title="Setup your Graphic Design.." 
+        category={service?.category ?? "Service"} 
+        title={service?.name ?? "Loading Service"} 
       />
 
       {/* Add Photo or Video Section */}
@@ -121,11 +166,21 @@ function ReviewForm() {
 
       {/* Submit Review Button */}
       <button
-        onClick={()=>navigate("/Page27")}
+        onClick={handleSubmit}
+        disabled={reviewMutation.isPending}
         className="w-full py-4 bg-[#1d1f2a] text-white text-base font-semibold rounded-full hover:bg-[#2a2d3a] transition-colors"
       >
-        Submit Review
+        {reviewMutation.isPending ? "Submitting..." : "Submit"}
       </button>
+ 
+     {reviewMutation.isError && (
+      <p className='text-sm text-red-500 mt-2'>
+
+       {reviewMutation.error.response?.data?.message} || "Failed to Submit Review.Try Again"
+
+      </p>
+     )}
+
     </div>
   )
 }
