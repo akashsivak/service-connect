@@ -51,16 +51,23 @@ const register = async (req,res)=>{
 };
 
 const login = async (req,res)=>{
+    console.log("LOGIN FUNCTION CALLED");
        try{
       
         const{ email,password} = req.body;
+    
         const user = await User.findOne({email});
+      
         if(!user){
             return res.status(400).json({
                 message:"Invalid Email or Password"
             })
         }
         const isPasswordCorrect = await bcrypt.compare(password,user.password);
+
+        console.log("Password recieved",typeof password,password?.length);
+        console.log("Password matches",isPasswordCorrect);
+
 
         if(!isPasswordCorrect){
             return res.status(400).json({
